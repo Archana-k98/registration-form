@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ApplyFlow | Application Portal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ========== Top navigation ========== -->
+  <header class="navbar">
+    <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false">&#9776;</button>
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">A</span>
+      <span>ApplyFlow</span>
+    </div>
+    <nav class="nav-links" aria-label="Primary">
+      <button type="button" class="nav-link" data-view="apply">Apply</button>
+      <button type="button" class="nav-link" data-view="dashboard">Admin Dashboard</button>
+    </nav>
+  </header>
+
+  <!-- ========== Sidebar ========== -->
+  <aside class="sidebar" id="sidebar" aria-label="Dashboard navigation">
+    <p class="sidebar-title">Portal</p>
+    <button type="button" class="side-link" data-view="apply">&#9998; Application Form</button>
+    <p class="sidebar-title">Admin</p>
+    <button type="button" class="side-link" data-view="dashboard" data-target="overview">&#9638; Overview</button>
+    <button type="button" class="side-link" data-view="dashboard" data-target="records">&#9776; Applicant Records</button>
+    <p class="sidebar-note">Prototype: data stays in this browser only.</p>
+  </aside>
+  <div class="backdrop" id="backdrop" hidden></div>
+
+  <main id="main" class="main" tabindex="-1">
+
+    <!-- ========== Application form view ========== -->
+    <section id="view-apply" class="view" aria-labelledby="applyHeading">
+      <div class="page-head">
+        <h1 id="applyHeading">Job Application</h1>
+        <p>Fields marked <span class="req">*</span> are required.</p>
+      </div>
+
+      <div class="notice" role="note">
+        <strong>Prototype notice:</strong> Details are saved in your browser's LocalStorage, which is not secure
+        production storage. Your resume file is <em>not</em> uploaded or stored; only its name and size are recorded.
+        Real uploads, authentication and multi-user access need a backend. Please use test data.
+      </div>
+
+      <div class="progress-card">
+        <div class="progress-label">
+          <span id="progressTitle">Form completion</span>
+          <strong id="progressText">0%</strong>
+        </div>
+        <div class="progress" id="progressBar" role="progressbar" aria-labelledby="progressTitle" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <span id="progressFill"></span>
+        </div>
+      </div>
+
+      <form id="applicationForm" novalidate>
+        <!-- Personal information -->
+        <fieldset class="card">
+          <legend>1. Personal Information</legend>
+          <div class="grid">
+            <div class="field">
+              <label for="fullName">Full Name <span class="req">*</span></label>
+              <input type="text" id="fullName" name="fullName" autocomplete="name" maxlength="60" required>
+              <small class="error" id="fullName-error"></small>
+            </div>
+            <div class="field">
+              <label for="dob">Date of Birth <span class="req">*</span></label>
+              <input type="date" id="dob" name="dob" autocomplete="bday" required>
+              <small class="error" id="dob-error"></small>
+            </div>
+            <div class="field">
+              <label for="email">Email Address <span class="req">*</span></label>
+              <input type="email" id="email" name="email" autocomplete="email" maxlength="100" required>
+              <small class="error" id="email-error"></small>
+            </div>
+            <div class="field">
+              <label for="mobile">Mobile Number <span class="req">*</span></label>
+              <input type="tel" id="mobile" name="mobile" autocomplete="tel" maxlength="18" placeholder="+91 98765 43210" required>
+              <small class="error" id="mobile-error"></small>
+            </div>
+            <div class="field">
+              <label for="gender">Gender <span class="req">*</span></label>
+              <select id="gender" name="gender" required>
+                <option value="">Select gender</option>
+                <option>Female</option>
+                <option>Male</option>
+                <option>Non-binary</option>
+                <option>Prefer not to say</option>
+              </select>
+              <small class="error" id="gender-error"></small>
+            </div>
+            <div class="field">
+              <label for="city">City <span class="req">*</span></label>
+              <input type="text" id="city" name="city" autocomplete="address-level2" maxlength="50" required>
+              <small class="error" id="city-error"></small>
+            </div>
+            <div class="field full">
+              <label for="address">Full Address <span class="req">*</span></label>
+              <textarea id="address" name="address" rows="3" autocomplete="street-address" maxlength="300" required></textarea>
+              <small class="error" id="address-error"></small>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- Educational details -->
+        <fieldset class="card">
+          <legend>2. Educational Details</legend>
+          <div class="grid">
+            <div class="field">
+              <label for="qualification">Highest Qualification <span class="req">*</span></label>
+              <select id="qualification" name="qualification" required>
+                <option value="">Select qualification</option>
+                <option>High School</option>
+                <option>Diploma</option>
+                <option>Bachelor's Degree</option>
+                <option>Master's Degree</option>
+                <option>Doctorate</option>
+              </select>
+              <small class="error" id="qualification-error"></small>
+            </div>
+            <div class="field">
+              <label for="specialization">Specialization <span class="req">*</span></label>
+              <input type="text" id="specialization" name="specialization" maxlength="80" placeholder="e.g. Computer Science" required>
+              <small class="error" id="specialization-error"></small>
+            </div>
+            <div class="field full">
+              <label for="institution">Institution Name <span class="req">*</span></label>
+              <input type="text" id="institution" name="institution" maxlength="120" required>
+              <small class="error" id="institution-error"></small>
+            </div>
+            <div class="field">
+              <label for="passingYear">Passing Year <span class="req">*</span></label>
+              <input type="number" id="passingYear" name="passingYear" min="1970" step="1" inputmode="numeric" required>
+              <small class="error" id="passingYear-error"></small>
+            </div>
+            <div class="field">
+              <label for="score">Percentage / CGPA <span class="req">*</span></label>
+              <div class="input-group">
+                <input type="number" id="score" name="score" min="0" max="100" step="0.01" inputmode="decimal" required>
+                <select id="scoreType" name="scoreType" aria-label="Score type">
+                  <option>Percentage</option>
+                  <option>CGPA</option>
+                </select>
+              </div>
+              <small class="error" id="score-error"></small>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- Professional details -->
+        <fieldset class="card">
+          <legend>3. Professional Details</legend>
+          <div class="grid">
+            <div class="field">
+              <label for="position">Applying For <span class="req">*</span></label>
+              <select id="position" name="position" required>
+                <option value="">Select position</option>
+              </select>
+              <small class="error" id="position-error"></small>
+            </div>
+            <div class="field">
+              <label for="experience">Experience <span class="req">*</span></label>
+              <select id="experience" name="experience" required>
+                <option value="">Select experience</option>
+              </select>
+              <small class="error" id="experience-error"></small>
+            </div>
+            <div class="field">
+              <label for="company">Previous Company <span class="req" id="companyReq">*</span></label>
+              <input type="text" id="company" name="company" autocomplete="organization" maxlength="100">
+              <small class="error" id="company-error"></small>
+            </div>
+            <div class="field">
+              <label for="salary">Expected Salary (&#8377; per year) <span class="req">*</span></label>
+              <input type="number" id="salary" name="salary" min="1" step="1" inputmode="numeric" placeholder="e.g. 600000" required>
+              <small class="error" id="salary-error"></small>
+            </div>
+            <div class="field full">
+              <label for="skills">Technical Skills <span class="req">*</span></label>
+              <textarea id="skills" name="skills" rows="2" maxlength="300" placeholder="e.g. HTML, CSS, JavaScript" required></textarea>
+              <small class="error" id="skills-error"></small>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- Document upload -->
+        <fieldset class="card">
+          <legend>4. Document Upload</legend>
+          <div class="field">
+            <label for="resume">Resume (PDF, DOC or DOCX, max 2 MB) <span class="req">*</span></label>
+            <input type="file" id="resume" name="resume" accept=".pdf,.doc,.docx" required>
+            <small class="error" id="resume-error"></small>
+          </div>
+          <div class="file-preview" id="filePreview" hidden>
+            <span id="fileName"></span>
+            <button type="button" class="btn btn-ghost btn-sm" id="removeFile">Remove</button>
+          </div>
+        </fieldset>
+
+        <!-- Declaration -->
+        <fieldset class="card">
+          <legend>5. Declaration</legend>
+          <div class="field">
+            <label class="checkbox" for="declaration">
+              <input type="checkbox" id="declaration" name="declaration" required>
+              <span>I confirm that the information given above is true and complete. <span class="req">*</span></span>
+            </label>
+            <small class="error" id="declaration-error"></small>
+          </div>
+        </fieldset>
+
+        <div class="form-actions">
+          <button type="button" class="btn btn-ghost" id="resetBtn">Reset Form</button>
+          <button type="submit" class="btn btn-primary" id="submitBtn">
+            <span class="spinner" aria-hidden="true"></span>
+            <span class="btn-label">Submit Application</span>
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ========== Admin dashboard view ========== -->
+    <section id="view-dashboard" class="view" aria-labelledby="dashHeading" hidden>
+      <div class="page-head" id="overview">
+        <h1 id="dashHeading">Admin Dashboard</h1>
+        <p>Demo only: there is no login, so anyone using this browser can see these records.</p>
+      </div>
+
+      <div class="stats">
+        <article class="stat"><span>Total Applications</span><strong id="statTotal">0</strong></article>
+        <article class="stat today"><span>Today's Applications</span><strong id="statToday">0</strong></article>
+        <article class="stat pending"><span>Pending</span><strong id="statPending">0</strong></article>
+        <article class="stat approved"><span>Approved</span><strong id="statApproved">0</strong></article>
+        <article class="stat rejected"><span>Rejected</span><strong id="statRejected">0</strong></article>
+      </div>
+
+      <div class="card">
+        <h2>Applications by Position</h2>
+        <div id="positionBreakdown"></div>
+      </div>
+
+      <div class="card records" id="records">
+        <div class="card-head">
+          <h2>Applicant Records</h2>
+          <button type="button" class="btn btn-primary btn-sm" id="exportBtn">Export CSV</button>
+        </div>
+
+        <div class="filters">
+          <div class="field">
+            <label for="search">Search</label>
+            <input type="search" id="search" placeholder="Name or Application ID">
+          </div>
+          <div class="field">
+            <label for="filterPosition">Position</label>
+            <select id="filterPosition"><option value="">All positions</option></select>
+          </div>
+          <div class="field">
+            <label for="filterExperience">Experience</label>
+            <select id="filterExperience"><option value="">All levels</option></select>
+          </div>
+          <div class="field">
+            <label for="filterStatus">Status</label>
+            <select id="filterStatus"><option value="">All statuses</option></select>
+          </div>
+          <button type="button" class="btn btn-ghost" id="clearFilters">Clear</button>
+        </div>
+
+        <p class="result-count" id="resultCount" aria-live="polite"></p>
+
+        <div class="loader" aria-hidden="true"><span class="spinner"></span> Loading records…</div>
+
+        <div class="table-wrap" id="tableWrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Application ID</th>
+                <th scope="col">Applicant</th>
+                <th scope="col">Position</th>
+                <th scope="col">Experience</th>
+                <th scope="col">Submitted</th>
+                <th scope="col">Status</th>
+                <th scope="col">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="recordsBody"></tbody>
+          </table>
+        </div>
+
+        <div class="empty" id="emptyState" hidden>
+          <div class="empty-icon" aria-hidden="true">&#128194;</div>
+          <h3 id="emptyTitle"></h3>
+          <p id="emptyText"></p>
+          <button type="button" class="btn btn-primary btn-sm" id="emptyAction" data-view="apply">Add an application</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== Success popup ========== -->
+  <dialog class="modal" id="successModal" aria-labelledby="successTitle">
+    <div class="success-icon" aria-hidden="true">&#10003;</div>
+    <h2 id="successTitle">Application Submitted</h2>
+    <p>Your Application ID is</p>
+    <p class="app-id" id="successId"></p>
+    <p class="muted" id="successTime"></p>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-ghost" id="successPrint">Print Summary</button>
+      <button type="button" class="btn btn-ghost" id="successDashboard">View Dashboard</button>
+      <button type="button" class="btn btn-primary" data-close>Done</button>
+    </div>
+  </dialog>
+
+  <!-- ========== Application details popup ========== -->
+  <dialog class="modal modal-wide" id="detailsModal" aria-labelledby="detailsTitle">
+    <h2 id="detailsTitle" tabindex="-1" autofocus>Application Details</h2>
+    <div id="detailsBody"></div>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-ghost" id="detailsPrint">Print Summary</button>
+      <button type="button" class="btn btn-primary" data-close>Close</button>
+    </div>
+  </dialog>
+
+  <!-- ========== Confirmation popup ========== -->
+  <dialog class="modal" id="confirmModal" aria-labelledby="confirmTitle" aria-describedby="confirmText">
+    <h2 id="confirmTitle"></h2>
+    <p id="confirmText"></p>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-ghost" data-close autofocus>Cancel</button>
+      <button type="button" class="btn btn-danger" id="confirmOk">Confirm</button>
+    </div>
+  </dialog>
+
+  <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+  <div id="printArea" aria-hidden="true"></div>
+
+  <noscript><p class="notice">This application needs JavaScript to run.</p></noscript>
+  <script src="script.js"></script>
+</body>
+</html>
